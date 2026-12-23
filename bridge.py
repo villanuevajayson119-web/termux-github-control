@@ -139,7 +139,17 @@ def git_status(root: Path, relative_path: Any) -> str:
         raise BridgeError("The requested path is not a directory.")
     try:
         result = subprocess.run(
-            ["git", "-C", str(directory), "status", "--short", "--branch"],
+            [
+                "git",
+                "--no-optional-locks",
+                "-c",
+                "core.fsmonitor=false",
+                "-C",
+                str(directory),
+                "status",
+                "--short",
+                "--branch",
+            ],
             check=False,
             capture_output=True,
             text=True,
